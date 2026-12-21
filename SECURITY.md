@@ -31,7 +31,7 @@ Worth a report:
   the Screen Sharing setting run a fixed command after the system's password prompt).
 - Anything that makes an update install without a valid signature.
 
-Known limits, documented in the README and not vulnerabilities:
+The following limits are documented in the README and fall outside the scope of vulnerability reports.
 
 - Input from macOS Screen Sharing and from tools that send events directly to apps is not blocked.
 - Restarting the Mac, or killing MaskPad, removes the mask; the macOS login password is what protects the

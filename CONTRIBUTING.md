@@ -9,7 +9,7 @@ A way around the mask is a security issue: report it privately, as described in
 ## Setting up
 
 You need Xcode 27 or later, [XcodeGen](https://github.com/yonaskolb/XcodeGen) and Python 3. See
-[Building](README.md#building) in the README for the details.
+[Building](docs/DEVELOPMENT.md#building) for details.
 
 ```sh
 brew install xcodegen
@@ -19,7 +19,7 @@ make open     # work in Xcode
 ```
 
 Without a signing certificate the app is ad-hoc signed, and macOS asks for the Accessibility permission
-again after every rebuild; [Signing](README.md#signing) explains how to avoid that.
+again after every rebuild; [Signing](docs/DEVELOPMENT.md#signing) explains how to avoid that.
 
 ## What a change needs
 
@@ -38,7 +38,7 @@ again after every rebuild; [Signing](README.md#signing) explains how to avoid th
 
 ## Rules the design depends on
 
-Read the [architecture and test guide](docs/architecture.md) before changing mask behavior.
+Read the [architecture and test guide](docs/ARCHITECTURE.md) before changing mask behavior.
 
 - Software can turn the mask on, never off. No shortcut, URL, command or API removes the mask.
 - When unsure, keep the mask: wrongly keeping it costs one passcode entry, wrongly removing it is a
