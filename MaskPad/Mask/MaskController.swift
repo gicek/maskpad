@@ -39,6 +39,7 @@ final class MaskController: ObservableObject {
     private var windows: [NSWindow] = []
     private let blocker = MaskInputBlocker()
     private let nowPlaying = MaskNowPlaying()
+    private let overrideActivity = MaskOverrideActivity()
     private var nowPlayingPreference: AnyCancellable?
     private var unlockModel: MaskUnlockViewModel?
     /// Touch ID while the keypad shows (`MaskTouchIDSession`); does nothing when off in Settings.
@@ -79,8 +80,11 @@ final class MaskController: ObservableObject {
         )
         // Keep the pointer out of the screen corners so hot corners can't fire (see `HotCornerGuard`).
         blocker.hotCornerDisplays = HotCornerGuard.activeDisplayBounds()
+        // Before the blocker: its event tap is what starts Override for MaskPad itself.
+        updateOverrideActivity()
         inputStartFailed = !blocker.start()
         guard !inputStartFailed else {
+            overrideActivity.stop()
             blocker.releasePassThroughKeys = []
             return .inputBlockerUnavailable
         }
@@ -129,6 +133,7 @@ final class MaskController: ObservableObject {
                 else { return }
                 self.blocker.hotCornerDisplays = HotCornerGuard.activeDisplayBounds()
                 self.buildWindows(model: model, touchID: touchID)
+                self.updateOverrideActivity()
                 // Dim overlays were built for the old screen set; wake and restart the timer.
                 // Connecting a display also implies someone is present.
                 self.display.wake()
@@ -347,6 +352,7 @@ final class MaskController: ObservableObject {
     func disengage() {
         guard isEngaged else { return }
         isEngaged = false
+        overrideActivity.stop()
         nowPlayingPreference = nil
         nowPlaying.stop()
         Log.mask.notice("disengaged")
@@ -383,6 +389,19 @@ final class MaskController: ObservableObject {
             NSApp.presentationOptions = previousPresentationOptions
         }
         previousPresentationOptions = nil
+    }
+
+    private func updateOverrideActivity() {
+        guard MaskSettings.shared.movesOverrideToMenuBar,
+              #available(macOS 27.3, *),
+              NSScreen.screens.contains(where: { screen in
+                  screen.displayID.map { CGDisplayIsBuiltin($0) != 0 } == true && !screen.touchCapabilities.isEmpty
+              })
+        else {
+            overrideActivity.stop()
+            return
+        }
+        overrideActivity.start()
     }
 
     private func buildWindows(model: MaskUnlockViewModel, touchID: MaskTouchIDSession) {

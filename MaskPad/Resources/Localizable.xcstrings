@@ -2913,6 +2913,58 @@
         }
       }
     },
+    "Experimental *": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimentell *"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimental *"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimental *"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expérimental *"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実験的な機能 *"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실험적 기능 *"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实验功能 *"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "實驗功能 *"
+          }
+        }
+      }
+    },
     "Feedback": {
       "localizations": {
         "de": {
@@ -3589,6 +3641,58 @@
         }
       }
     },
+    "MaskPad could not save access to the settings file. Select it again to retry.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MaskPad konnte den Zugriff auf die Einstellungsdatei nicht speichern. Wähle die Datei erneut aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MaskPad could not save access to the settings file. Select it again to retry."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MaskPad no pudo guardar el acceso al archivo de ajustes. Vuelve a seleccionarlo para reintentar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MaskPad n’a pas pu enregistrer l’accès au fichier de réglages. Sélectionnez-le de nouveau pour réessayer."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MaskPad は設定ファイルへのアクセス権を保存できませんでした。ファイルをもう一度選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MaskPad가 설정 파일에 대한 접근 권한을 저장하지 못했습니다. 파일을 다시 선택해 주세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MaskPad 未能保存设置文件的访问权限。请重新选择该文件以重试。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MaskPad 未能儲存設定檔案的存取權限。請重新選取該檔案以重試。"
+          }
+        }
+      }
+    },
     "MaskPad doesn’t use this access to open your photos, messages, emails or files, view your browsing history, act on websites for you or log what you type.": {
       "localizations": {
         "de": {
@@ -3949,6 +4053,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "留言"
+          }
+        }
+      }
+    },
+    "Move Override to the menu bar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinweis zur Schutzumgehung in die Menüleiste verschieben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Override to the menu bar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover el aviso de anulación a la barra de menús"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déplacer l’indicateur d’ignorance des protections vers la barre des menus"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保護の上書きの表示をメニューバーに移動"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보호 기능 오버라이드 표시를 메뉴 막대로 이동"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将保护覆盖提示移到菜单栏"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將防護覆蓋提示移到選單列"
           }
         }
       }
@@ -5665,6 +5821,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "在「最近要求」中選取 MaskPad，或按一下「選擇 App」。"
+          }
+        }
+      }
+    },
+    "Select com.apple.universalaccess.plist to allow MaskPad to change Live Activity settings during masking.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle com.apple.universalaccess.plist, damit MaskPad die Einstellungen für Live-Aktivitäten bei aktiver Bildschirmmaske ändern kann."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select com.apple.universalaccess.plist to allow MaskPad to change Live Activity settings during masking."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona com.apple.universalaccess.plist para permitir que MaskPad cambie los ajustes de las actividades en directo mientras la máscara está activa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez com.apple.universalaccess.plist pour autoriser MaskPad à modifier les réglages des activités en direct lorsque le masque est actif."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "com.apple.universalaccess.plist を選択し、画面マスク中に MaskPad がライブアクティビティの設定を変更できるようにします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면을 가리는 동안 MaskPad가 실시간 현황 설정을 변경할 수 있도록 com.apple.universalaccess.plist를 선택하세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选择 com.apple.universalaccess.plist，允许 MaskPad 在遮挡期间更改实时活动设置。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請選取 com.apple.universalaccess.plist，允許 MaskPad 在遮擋期間更改即時動態設定。"
           }
         }
       }
@@ -7433,6 +7641,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "共享結束時 macOS 可能重新鎖定螢幕，中斷遮罩下的工具。修改需要管理者密碼。"
+          }
+        }
+      }
+    },
+    "While the screen mask is on, move System & App Protection Override out of Dynamic Island on supported Macs.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschiebt den Hinweis zum Umgehen der Schutzfunktionen von System und Apps auf unterstützten Macs aus der Dynamic Island, solange die Bildschirmmaske aktiv ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While the screen mask is on, move System & App Protection Override out of Dynamic Island on supported Macs."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mientras la máscara de pantalla está activa, saca de Dynamic Island el aviso de anulación de protecciones del sistema y de las apps en los Mac compatibles."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lorsque le masque d’écran est actif, déplace l’indicateur d’ignorance des protections du système et des apps hors de la Dynamic Island sur les Mac compatibles."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面マスクが有効な間、対応する Mac でシステムとアプリの保護の上書きの表示を Dynamic Island から移動します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면 가리개를 켜면 지원되는 Mac에서 시스템 및 앱 보호 기능 오버라이드 표시가 다이내믹 아일랜드 밖으로 이동합니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启屏幕遮挡期间，在支持的 Mac 上将系统与 App 保护覆盖提示移出灵动岛。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟螢幕遮擋期間，在支援的 Mac 上將系統與 App 防護覆蓋提示移出動態島。"
           }
         }
       }

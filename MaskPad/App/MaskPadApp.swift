@@ -3,6 +3,9 @@ import AppKit
 @main
 enum MaskPadMain {
     static func main() {
+        if let status = MaskOverrideActivity.runWorker(arguments: CommandLine.arguments) {
+            exit(status)
+        }
         // `maskpad on` and friends: the same executable, run as a command-line tool (see `CommandLineTool`).
         if let status = CommandLineTool.run(arguments: CommandLine.arguments) {
             exit(status)
@@ -64,6 +67,7 @@ final class MaskPadAppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Restore brightness left dimmed by a crash or kill during a previous dim.
         MaskScreenDimmer.restorePendingBrightness()
+        MaskOverrideActivity.recoverOnLaunch()
 
         MainMenu.install()
         statusMenu = StatusMenuController()

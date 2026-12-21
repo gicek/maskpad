@@ -19,6 +19,10 @@ final class MaskSettings: ObservableObject {
         didSet { defaults.set(autoDim, forKey: Self.autoDimKey) }
     }
 
+    @Published var movesOverrideToMenuBar: Bool {
+        didSet { defaults.set(movesOverrideToMenuBar, forKey: Self.movesOverrideToMenuBarKey) }
+    }
+
     /// While the keypad shows, a finger on Touch ID also turns the mask off (`MaskTouchID`). Has no effect
     /// on a Mac without Touch ID.
     @Published var touchIDUnlock: Bool {
@@ -89,6 +93,7 @@ final class MaskSettings: ObservableObject {
 
     private let defaults: UserDefaults
     private static let autoDimKey = "autoDim"
+    private static let movesOverrideToMenuBarKey = "movesOverrideToMenuBar"
     private static let autoEngageMinutesKey = "autoEngageMinutes"
     private static let autoEngageWaitsForMediaKey = "autoEngageWaitsForMedia"
     private static let showsMessageKey = "showsMessage"
@@ -113,6 +118,7 @@ final class MaskSettings: ObservableObject {
         }
         language = AppLanguage(rawValue: self.defaults.string(forKey: AppLanguage.defaultsKey) ?? "") ?? .system
         autoDim = self.defaults.object(forKey: Self.autoDimKey) as? Bool ?? true
+        movesOverrideToMenuBar = self.defaults.bool(forKey: Self.movesOverrideToMenuBarKey)
         // Values outside the options (old versions, manual edits) would show a blank picker; fall back to never.
         let minutes = self.defaults.integer(forKey: Self.autoEngageMinutesKey)
         autoEngageMinutes = Self.autoEngageOptions.contains(minutes) ? minutes : 0

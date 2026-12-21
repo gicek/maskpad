@@ -5,6 +5,51 @@
 LANGS = ['zh-Hans', 'zh-Hant', 'ja', 'es', 'ko', 'fr', 'de']
 
 T = {
+"Experimental *": (
+ "实验功能 *",
+ "實驗功能 *",
+ "実験的な機能 *",
+ "Experimental *",
+ "실험적 기능 *",
+ "Expérimental *",
+ "Experimentell *",
+),
+"Move Override to the menu bar": (
+ "将保护覆盖提示移到菜单栏",
+ "將防護覆蓋提示移到選單列",
+ "保護の上書きの表示をメニューバーに移動",
+ "Mover el aviso de anulación a la barra de menús",
+ "보호 기능 오버라이드 표시를 메뉴 막대로 이동",
+ "Déplacer l’indicateur d’ignorance des protections vers la barre des menus",
+ "Hinweis zur Schutzumgehung in die Menüleiste verschieben",
+),
+"While the screen mask is on, move System & App Protection Override out of Dynamic Island on supported Macs.": (
+ "开启屏幕遮挡期间，在支持的 Mac 上将系统与 App 保护覆盖提示移出灵动岛。",
+ "開啟螢幕遮擋期間，在支援的 Mac 上將系統與 App 防護覆蓋提示移出動態島。",
+ "画面マスクが有効な間、対応する Mac でシステムとアプリの保護の上書きの表示を Dynamic Island から移動します。",
+ "Mientras la máscara de pantalla está activa, saca de Dynamic Island el aviso de anulación de protecciones del sistema y de las apps en los Mac compatibles.",
+ "화면 가리개를 켜면 지원되는 Mac에서 시스템 및 앱 보호 기능 오버라이드 표시가 다이내믹 아일랜드 밖으로 이동합니다.",
+ "Lorsque le masque d’écran est actif, déplace l’indicateur d’ignorance des protections du système et des apps hors de la Dynamic Island sur les Mac compatibles.",
+ "Verschiebt den Hinweis zum Umgehen der Schutzfunktionen von System und Apps auf unterstützten Macs aus der Dynamic Island, solange die Bildschirmmaske aktiv ist.",
+),
+"Select com.apple.universalaccess.plist to allow MaskPad to change Live Activity settings during masking.": (
+ "请选择 com.apple.universalaccess.plist，允许 MaskPad 在遮挡期间更改实时活动设置。",
+ "請選取 com.apple.universalaccess.plist，允許 MaskPad 在遮擋期間更改即時動態設定。",
+ "com.apple.universalaccess.plist を選択し、画面マスク中に MaskPad がライブアクティビティの設定を変更できるようにします。",
+ "Selecciona com.apple.universalaccess.plist para permitir que MaskPad cambie los ajustes de las actividades en directo mientras la máscara está activa.",
+ "화면을 가리는 동안 MaskPad가 실시간 현황 설정을 변경할 수 있도록 com.apple.universalaccess.plist를 선택하세요.",
+ "Sélectionnez com.apple.universalaccess.plist pour autoriser MaskPad à modifier les réglages des activités en direct lorsque le masque est actif.",
+ "Wähle com.apple.universalaccess.plist, damit MaskPad die Einstellungen für Live-Aktivitäten bei aktiver Bildschirmmaske ändern kann.",
+),
+"MaskPad could not save access to the settings file. Select it again to retry.": (
+ "MaskPad 未能保存设置文件的访问权限。请重新选择该文件以重试。",
+ "MaskPad 未能儲存設定檔案的存取權限。請重新選取該檔案以重試。",
+ "MaskPad は設定ファイルへのアクセス権を保存できませんでした。ファイルをもう一度選択してください。",
+ "MaskPad no pudo guardar el acceso al archivo de ajustes. Vuelve a seleccionarlo para reintentar.",
+ "MaskPad가 설정 파일에 대한 접근 권한을 저장하지 못했습니다. 파일을 다시 선택해 주세요.",
+ "MaskPad n’a pas pu enregistrer l’accès au fichier de réglages. Sélectionnez-le de nouveau pour réessayer.",
+ "MaskPad konnte den Zugriff auf die Einstellungsdatei nicht speichern. Wähle die Datei erneut aus.",
+),
 "Allow MaskPad": (
  "允许 MaskPad",
  "允許 MaskPad",

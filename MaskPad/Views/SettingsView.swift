@@ -44,6 +44,8 @@ struct SettingsView: View {
     @State private var commandLineToolState = CommandLineToolInstaller.state
     @State private var commandLineToolChanging = false
     @State private var commandLineToolFailed = false
+    @State private var requestingOverrideAccess = false
+    @State private var overrideAccessFailed = false
     @State private var page: SettingsPage = .general
 
     private static let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
@@ -137,6 +139,7 @@ struct SettingsView: View {
             automaticSection
         case .mask:
             dimmingSection
+            if #available(macOS 27.3, *) { overrideActivitySection }
             messageSection
             nowPlayingSection
             MaskAppearancePreview(settings: settings)
@@ -323,6 +326,44 @@ struct SettingsView: View {
     private var autoMaskSleepNote: String? {
         guard settings.autoEngageMinutes > 0, hasPasscode, canBlockLocalInput else { return nil }
         return L("While waiting for automatic masking, the Mac won't sleep or lock automatically.")
+    }
+
+    private var overrideActivitySection: some View {
+        Section(L("Experimental *")) {
+            SettingsRow(
+                L("Move Override to the menu bar"),
+                description: L("While the screen mask is on, move System & App Protection Override out of Dynamic Island on supported Macs.")
+            ) {
+                Toggle(L("Move Override to the menu bar"), isOn: Binding(
+                    get: { settings.movesOverrideToMenuBar },
+                    set: setOverrideActivityEnabled
+                ))
+                    .labelsHidden()
+                    .toggleStyle(.switch)
+                    .controlSize(.small)
+                    .disabled(requestingOverrideAccess)
+            }
+            if overrideAccessFailed {
+                SettingsNote(L("MaskPad could not save access to the settings file. Select it again to retry."))
+            }
+        }
+    }
+
+    private func setOverrideActivityEnabled(_ enabled: Bool) {
+        guard !requestingOverrideAccess else { return }
+        overrideAccessFailed = false
+        guard enabled else {
+            settings.movesOverrideToMenuBar = false
+            return
+        }
+        requestingOverrideAccess = true
+        let window = NSApp.keyWindow
+        Task { @MainActor in
+            let result = await MaskOverrideActivity.requestSettingsAccess(from: window)
+            requestingOverrideAccess = false
+            settings.movesOverrideToMenuBar = result == .granted
+            overrideAccessFailed = result == .failed
+        }
     }
 
     private var messageSection: some View {
