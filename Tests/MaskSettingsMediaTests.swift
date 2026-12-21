@@ -35,6 +35,27 @@ struct MaskSettingsMediaTests {
         }
     }
 
+    @Test func upgradePreservesStoredPreferencesIncludingHiddenOptions() {
+        withDefaults { defaults in
+            let stored: [String: Any] = [
+                "autoEngageMinutes": 30, "autoEngageWaitsForMedia": false,
+                "autoDim": false, "touchIDUnlock": false,
+                "showsMessage": false, "message": "Back soon",
+                "showsNowPlaying": true, "showsPlaybackControls": false,
+            ]
+            defaults.setPersistentDomain(stored, forName: Self.suiteName)
+            let settings = MaskSettings(defaults: defaults, isExistingInstall: { true })
+            #expect(settings.autoEngageMinutes == 30)
+            #expect(!settings.autoEngageWaitsForMedia)
+            #expect(!settings.autoDim)
+            #expect(!settings.touchIDUnlock)
+            #expect(!settings.showsMessage)
+            #expect(settings.message == "Back soon")
+            #expect(settings.showsNowPlaying)
+            #expect(!settings.showsPlaybackControls)
+        }
+    }
+
     @Test func preferencesPersistIndependently() {
         withDefaults { defaults in
             let settings = MaskSettings(defaults: defaults, isExistingInstall: { false })

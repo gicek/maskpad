@@ -1717,6 +1717,58 @@
         }
       }
     },
+    "Check mask status": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maskenstatus prüfen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check mask status"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultar estado de la máscara"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier l’état du masque"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マスクの状態を確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마스크 상태 확인"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查询遮罩状态"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查詢遮罩狀態"
+          }
+        }
+      }
+    },
     "Check that the dialog names MaskPad. To allow full control, click Override System Protections.": {
       "localizations": {
         "de": {
@@ -2025,6 +2077,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "在系統設定中使用 Touch ID 或 Mac 密碼確認。"
+          }
+        }
+      }
+    },
+    "Copy URL": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URL kopieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy URL"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar URL"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier l’URL"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URL をコピー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URL 복사"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制 URL"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "複製 URL"
           }
         }
       }
@@ -3429,58 +3533,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "登入時自動啟動"
-          }
-        }
-      }
-    },
-    "License": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lizenz"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "License"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Licencia"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Licence"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ライセンス"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "라이선스"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "许可证"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "授權條款"
           }
         }
       }
@@ -5617,54 +5669,54 @@
         }
       }
     },
-    "Set Passcode": {
+    "Set": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Code festlegen"
+            "value": "Festlegen"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set Passcode"
+            "value": "Set"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Establecer código"
+            "value": "Establecer"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Définir le code"
+            "value": "Définir"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "パスコードを設定"
+            "value": "設定"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "암호 설정"
+            "value": "설정"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "设置密码"
+            "value": "设置"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "設定密碼"
+            "value": "設定"
           }
         }
       }
@@ -6085,58 +6137,6 @@
         }
       }
     },
-    "Startup": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Startup"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inicio"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Démarrage"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "起動"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "시작"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "启动"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "啟動"
-          }
-        }
-      }
-    },
     "Stay unlocked after sharing ends": {
       "localizations": {
         "de": {
@@ -6393,6 +6393,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "maskpad 指令指向另一個 MaskPad 副本。重新安裝即可改用目前這個。"
+          }
+        }
+      }
+    },
+    "The status URL shows no result on screen. Use maskpad status in Terminal to check the result.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Status-URL zeigt kein Ergebnis auf dem Bildschirm an. Führe maskpad status im Terminal aus, um das Ergebnis zu sehen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The status URL shows no result on screen. Use maskpad status in Terminal to check the result."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La URL de estado no muestra el resultado en pantalla. Ejecuta maskpad status en Terminal para consultarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’URL d’état n’affiche aucun résultat à l’écran. Exécutez maskpad status dans Terminal pour le consulter."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "状態確認用の URL は画面に結果を表示しません。ターミナルで maskpad status を実行すると結果を確認できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상태 URL은 화면에 결과를 표시하지 않습니다. 터미널에서 maskpad status를 실행하여 결과를 확인하세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "状态查询 URL 不会在屏幕上显示结果。要查看结果，请在终端中运行 maskpad status。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "狀態查詢 URL 不會在螢幕上顯示結果。若要查看結果，請在終端機中執行 maskpad status。"
           }
         }
       }
@@ -7277,58 +7329,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "更新"
-          }
-        }
-      }
-    },
-    "Version": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Version"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Version"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versión"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Version"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "バージョン"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "버전"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "版本"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "版本"
           }
         }
       }

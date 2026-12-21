@@ -3,18 +3,9 @@ import SwiftUI
 
 // Settings styling adapted from Kakey (MIT). See Resources/Licenses/Kakey.txt.
 enum SettingsMetrics {
-    static let windowSize = CGSize(width: 870, height: 630)
-    static let sidebarWidth: CGFloat = 196
-    static let sidebarTopInset: CGFloat = 52
-    static let sidebarRowHeight: CGFloat = 34
-    static let sidebarRowRadius: CGFloat = 8
-    static let pageInset: CGFloat = 22
-    static let pageTopInset: CGFloat = 40
-    static let groupSpacing: CGFloat = 22
+    static let windowSize = CGSize(width: 750, height: 530)
+    static let sidebarWidth: CGFloat = 200
     static let groupRadius: CGFloat = 14
-    static let rowInset: CGFloat = 18
-    static let rowHeight: CGFloat = 50
-    static let rowHeightWithDescription: CGFloat = 60
 }
 
 struct SettingsSidebarMaterial: NSViewRepresentable {
@@ -38,13 +29,14 @@ struct SettingsSidebarRow: View {
     let symbol: String
     let isSelected: Bool
     let action: () -> Void
+    @State private var hovered = false
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 9) {
+            HStack(spacing: 8) {
                 Image(systemName: symbol)
-                    .font(.system(size: 15))
-                    .frame(width: 22)
+                    .accessibilityHidden(true)
+                    .frame(width: 20)
                 Text(title)
                     .font(.system(size: 13))
                     .fixedSize(horizontal: false, vertical: true)
@@ -52,35 +44,17 @@ struct SettingsSidebarRow: View {
             }
             .padding(.horizontal, 10)
             .padding(.vertical, 7)
-            .frame(maxWidth: .infinity, minHeight: SettingsMetrics.sidebarRowHeight, alignment: .leading)
-            .contentShape(RoundedRectangle(cornerRadius: SettingsMetrics.sidebarRowRadius))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(RoundedRectangle(cornerRadius: 8))
         }
         .buttonStyle(.plain)
         .foregroundStyle(.primary)
         .background(
-            RoundedRectangle(cornerRadius: SettingsMetrics.sidebarRowRadius, style: .continuous)
-                .fill(isSelected ? Color.primary.opacity(0.09) : .clear)
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(isSelected ? Color.accentColor.opacity(0.2) : hovered ? Color.primary.opacity(0.06) : .clear)
         )
+        .onHover { hovered = $0 }
         .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-}
-
-/// Groups have no visible heading: the sidebar supplies context, and each row names its setting.
-struct SettingsSection<Content: View>: View {
-    let title: String
-    @ViewBuilder let content: Content
-
-    init(_ title: String, @ViewBuilder content: () -> Content) {
-        self.title = title
-        self.content = content()
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) { content }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: SettingsMetrics.groupRadius, style: .continuous))
-            .accessibilityElement(children: .contain)
-            .accessibilityLabel(title)
     }
 }
 
@@ -97,31 +71,21 @@ struct SettingsRow<Control: View>: View {
     }
 
     var body: some View {
-        HStack(spacing: 16) {
+        LabeledContent {
+            control.fixedSize(horizontal: true, vertical: false)
+        } label: {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.system(size: 13))
                     .foregroundStyle(isEnabled ? .primary : .secondary)
                 if let description {
                     Text(description)
-                        .font(.system(size: 11.5))
+                        .font(.caption)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .layoutPriority(1)
-            Spacer(minLength: 20)
-            control.fixedSize(horizontal: true, vertical: false)
         }
-        .padding(.horizontal, SettingsMetrics.rowInset)
-        .padding(.vertical, 10)
-        .frame(minHeight: description == nil ? SettingsMetrics.rowHeight : SettingsMetrics.rowHeightWithDescription)
-    }
-}
-
-struct SettingsDivider: View {
-    var body: some View {
-        Divider().padding(.horizontal, SettingsMetrics.rowInset)
     }
 }
 
@@ -136,27 +100,9 @@ struct SettingsNote: View {
 
     var body: some View {
         Text(text)
-            .font(.system(size: 11.5))
+            .font(.caption)
             .foregroundStyle(isWarning ? Color.orange : .secondary)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, SettingsMetrics.rowInset)
-            .padding(.vertical, 10)
-    }
-}
-
-struct SettingsButtonStyle: ButtonStyle {
-    @Environment(\.isEnabled) private var isEnabled
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.system(size: 13, weight: .medium))
-            .foregroundStyle(!isEnabled ? Color.secondary : configuration.role == .destructive ? .red : .primary)
-            .padding(.horizontal, 13)
-            .frame(height: 30)
-            .background(Color.secondary.opacity(configuration.isPressed ? 0.16 : 0.09), in: RoundedRectangle(cornerRadius: 6))
-            .overlay {
-                RoundedRectangle(cornerRadius: 6).strokeBorder(.separator.opacity(isEnabled ? 0.55 : 0.28))
-            }
     }
 }

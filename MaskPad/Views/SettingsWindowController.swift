@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 /// Settings window (singleton). A menu bar app has no Dock icon, so it must activate itself when shown.
-/// A fixed 870 x 630 window; individual pages scroll without moving the navigation.
+/// A fixed-size window; individual pages scroll without moving the navigation.
 @MainActor
 final class SettingsWindowController: NSObject, NSWindowDelegate {
     static let shared = SettingsWindowController()

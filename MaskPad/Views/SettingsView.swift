@@ -52,17 +52,16 @@ struct SettingsView: View {
     var body: some View {
         HStack(spacing: 0) {
             sidebar
-            Divider()
-            ScrollView(.vertical) {
+            Divider().ignoresSafeArea()
+            Form {
                 content
             }
-            .scrollBounceBehavior(.basedOnSize)
+            .formStyle(.grouped)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .clipped()
             .id(page)
         }
         .frame(width: SettingsMetrics.windowSize.width, height: SettingsMetrics.windowSize.height)
-        .background(Color(nsColor: .windowBackgroundColor))
-        .ignoresSafeArea()
-        .buttonStyle(SettingsButtonStyle())
         .environment(\.locale, settings.language.locale)
         .onChange(of: settings.language) { _, _ in
             SettingsWindowController.shared.refreshTitle()
@@ -114,51 +113,48 @@ struct SettingsView: View {
     }
 
     private var sidebar: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 2) {
-                ForEach(SettingsPage.allCases) { destination in
-                    SettingsSidebarRow(title: destination.title, symbol: destination.symbol, isSelected: page == destination) {
-                        page = destination
-                    }
+        VStack(alignment: .leading, spacing: 2) {
+            ForEach(SettingsPage.allCases) { destination in
+                SettingsSidebarRow(title: destination.title, symbol: destination.symbol, isSelected: page == destination) {
+                    page = destination
                 }
             }
-            .padding(.horizontal, 10)
-            .padding(.top, SettingsMetrics.sidebarTopInset)
         }
+        .padding(.horizontal, 10)
+        .padding(.top, 26)
         .frame(width: SettingsMetrics.sidebarWidth)
-        .frame(maxHeight: .infinity)
-        .background(SettingsSidebarMaterial())
+        .frame(maxHeight: .infinity, alignment: .top)
+        .background(SettingsSidebarMaterial().ignoresSafeArea())
     }
 
+    @ViewBuilder
     private var content: some View {
-        VStack(alignment: .leading, spacing: SettingsMetrics.groupSpacing) {
-            if page != .about { warnings }
-            switch page {
-            case .general:
-                languageSection
-                generalSection
-                shortcutSection
-                updatesSection
-            case .mask:
-                maskSection
-                messageSection
-                nowPlayingSection
-                MaskAppearancePreview(settings: settings)
-            case .security:
-                passcodeSection
-            case .integrations:
-                SettingsSection(L("Command line tool")) { commandLineToolRows }
-                if screenSharingActive || relockRestores == false {
-                    screenSharingSection
-                }
-            case .about:
-                aboutPage
+        if page != .about { warnings }
+        switch page {
+        case .general:
+            generalSection
+            shortcutSection
+            automaticSection
+        case .mask:
+            dimmingSection
+            messageSection
+            nowPlayingSection
+            MaskAppearancePreview(settings: settings)
+        case .security:
+            passcodeSection
+        case .integrations:
+            Section(L("Command line tool")) { commandLineToolRows }
+            Section("URL Scheme") {
+                commandURLRow(.on, title: L("Turn on screen mask"))
+                commandURLRow(.status, title: L("Check mask status"))
+                SettingsNote(L("The status URL shows no result on screen. Use maskpad status in Terminal to check the result."))
             }
+            if screenSharingActive || !relockRestores {
+                screenSharingSection
+            }
+        case .about:
+            aboutPage
         }
-        .padding(.horizontal, SettingsMetrics.pageInset)
-        .padding(.top, SettingsMetrics.pageTopInset)
-        .padding(.bottom, SettingsMetrics.pageInset)
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     // MARK: - Warnings
@@ -169,16 +165,9 @@ struct SettingsView: View {
         if canBlockLocalInput == false {
             Group {
                 if #available(macOS 27.3, *) {
-                    HStack(spacing: 10) {
-                        Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                        Text(L("MaskPad needs permission to block keyboard and mouse input."))
-                            .fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: 0)
+                    warning(L("MaskPad needs permission to block keyboard and mouse input.")) {
                         Button(L("Allow")) { showingPermissionDetails = true }
-                            .fixedSize()
                     }
-                    .padding(12)
-                    .background(Color.yellow.opacity(0.18), in: RoundedRectangle(cornerRadius: 8))
                 } else if accessibilityGuide.isActive {
                     // Guide active: the banner has flown to System Settings; leave a dashed placeholder.
                     Text(L("Finish in System Settings"))
@@ -206,33 +195,21 @@ struct SettingsView: View {
             warning(L("Couldn't read the passcode from Keychain.")) {
                 Button(L("Retry")) { _ = store.load() }
             }
-        } else if hasPasscode == false {
-            if page == .security {
-                warning(L("Set a passcode first.")) { EmptyView() }
-            } else {
-                warning(L("Set a passcode first.")) {
-                    Button(L("Set Passcode")) { page = .security }
-                }
+        } else if !hasPasscode && page != .security {
+            warning(L("Set a passcode first.")) {
+                Button(L("Set")) { page = .security }
             }
         }
     }
 
-    /// Icon and text on one line; the action button, if any, on its own line, trailing.
     private func warning<Action: View>(_ text: String, @ViewBuilder action: () -> Action) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Image(systemName: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange)
-                Text(text)
-                    .font(.body)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            if Action.self != EmptyView.self {
-                HStack {
-                    Spacer()
-                    action()
-                }
-            }
+        HStack(spacing: 10) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .foregroundStyle(.orange)
+            Text(text)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            action().fixedSize()
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -242,7 +219,7 @@ struct SettingsView: View {
     // MARK: - Sections
 
     private var passcodeSection: some View {
-        SettingsSection(L("Passcode")) {
+        Section(L("Passcode")) {
             if hasPasscode || store.availability == .corrupt {
                 SettingsRow(L("Passcode is set")) {
                     Button(L("Reset passcode"), role: .destructive) {
@@ -276,22 +253,21 @@ struct SettingsView: View {
                 HStack {
                     SettingsNote(L("6 digits, used to unlock the mask."))
                     Button(L("Save")) { savePasscode() }
-                        .disabled(newCode.isEmpty && confirmCode.isEmpty)
+                        .disabled(newCode.count != 6 || confirmCode.count != 6)
                 }
-                .padding(.trailing, SettingsMetrics.rowInset)
             }
             if let passcodeError {
                 SettingsNote(passcodeError.message(), isWarning: true)
             }
             if hasTouchID {
-                SettingsDivider()
                 SettingsRow(L("Unlock with Touch ID")) {
                     Toggle(L("Unlock with Touch ID"), isOn: $settings.touchIDUnlock)
                         .labelsHidden()
                         .toggleStyle(.switch)
                         .controlSize(.small)
                 }
-                if touchIDLocked, settings.touchIDUnlock {
+                .disabled(!hasPasscode)
+                if hasPasscode, touchIDLocked, settings.touchIDUnlock {
                     HStack(spacing: 12) {
                         SettingsNote(L("Touch ID is locked. Enter your Mac password to use it again."), isWarning: true)
                         Button(L("Enter Password")) {
@@ -302,14 +278,13 @@ struct SettingsView: View {
                         }
                         .controlSize(.small)
                     }
-                    .padding(.trailing, SettingsMetrics.rowInset)
                 }
             }
         }
     }
 
-    private var maskSection: some View {
-        SettingsSection(L("Automatic behavior")) {
+    private var automaticSection: some View {
+        Section(L("Automatic behavior")) {
             SettingsRow(L("Turn on when idle"), description: autoMaskSleepNote) {
                 Picker(L("Turn on when idle"), selection: $settings.autoEngageMinutes) {
                     ForEach(MaskSettings.autoEngageOptions, id: \.self) { minutes in
@@ -322,7 +297,6 @@ struct SettingsView: View {
                 .disabled(hasPasscode == false)
             }
 
-            SettingsDivider()
             SettingsRow(L("Delay during videos and calls"), description: L("Doesn't turn on when idle while a video, call, presentation, game or screen recording keeps the display awake.")) {
                 Toggle(L("Delay during videos and calls"), isOn: $settings.autoEngageWaitsForMedia)
                     .labelsHidden()
@@ -330,8 +304,11 @@ struct SettingsView: View {
                     .controlSize(.small)
                     .disabled(hasPasscode == false || settings.autoEngageMinutes == 0)
             }
+        }
+    }
 
-            SettingsDivider()
+    private var dimmingSection: some View {
+        Section {
             SettingsRow(L("Automatically hide and dim"), description: L("After 20 seconds without activity, hides the keypad and dims the screen.")) {
                 Toggle(L("Automatically hide and dim"), isOn: $settings.autoDim)
                     .labelsHidden()
@@ -339,7 +316,6 @@ struct SettingsView: View {
                     .controlSize(.small)
             }
 
-            SettingsDivider()
             SettingsNote(L("Apps under the mask keep running. Computer Use tools that work per window are unaffected; remote desktops see the keypad and can unlock."))
         }
     }
@@ -350,7 +326,7 @@ struct SettingsView: View {
     }
 
     private var messageSection: some View {
-        SettingsSection(L("Message")) {
+        Section(L("Message")) {
             SettingsRow(L("Show a message"), description: L("Shows text on the screen mask.")) {
                 Toggle(L("Show a message"), isOn: $settings.showsMessage)
                     .labelsHidden()
@@ -359,21 +335,18 @@ struct SettingsView: View {
             }
             if settings.showsMessage {
                 messageEditor
-                    .padding(.horizontal, SettingsMetrics.rowInset)
-                    .padding(.bottom, 14)
             }
         }
     }
 
     private var nowPlayingSection: some View {
-        SettingsSection(L("Now playing")) {
+        Section(L("Now playing")) {
             SettingsRow(L("Show now playing"), description: L("Shows the current track or video on the screen mask.")) {
                 Toggle(L("Show now playing"), isOn: $settings.showsNowPlaying)
                     .labelsHidden()
                     .toggleStyle(.switch)
                     .controlSize(.small)
             }
-            SettingsDivider()
             SettingsRow(L("Show playback controls"), description: L("Allows play, pause and track changes without unlocking the mask.")) {
                 Toggle(L("Show playback controls"), isOn: $settings.showsPlaybackControls)
                     .labelsHidden()
@@ -403,7 +376,7 @@ struct SettingsView: View {
     }
 
     private var shortcutSection: some View {
-        SettingsSection(L("Keyboard Shortcut")) {
+        Section(L("Keyboard Shortcut")) {
             ForEach(MacHotKeyAction.allCases) { action in
                 SettingsRow(action.title) {
                     ShortcutRecorderField(
@@ -429,14 +402,13 @@ struct SettingsView: View {
                     }
                     .controlSize(.small)
                 }
-                .padding(.horizontal, SettingsMetrics.rowInset)
-                .padding(.bottom, 12)
             }
         }
     }
 
     private var generalSection: some View {
-        SettingsSection(L("Startup")) {
+        Section {
+            languageRow
             SettingsRow(L("Launch at login")) {
                 Toggle(L("Launch at login"), isOn: $settings.launchAtLogin)
                     .labelsHidden()
@@ -449,7 +421,6 @@ struct SettingsView: View {
                     Button(L("Open Login Items")) { SMAppService.openSystemSettingsLoginItems() }
                         .controlSize(.small)
                 }
-                .padding(.trailing, SettingsMetrics.rowInset)
             }
             if settings.launchAtLoginChangeFailed {
                 SettingsNote(L("Couldn't update Login Items."), isWarning: true)
@@ -457,73 +428,55 @@ struct SettingsView: View {
         }
     }
 
-    private var languageSection: some View {
-        SettingsSection(L("Language")) {
-            SettingsRow(L("Language")) {
-                Picker(L("Language"), selection: $settings.language) {
-                    ForEach(AppLanguage.allCases) { language in
-                        Text(verbatim: language.title).tag(language)
-                    }
+    private var languageRow: some View {
+        SettingsRow(L("Language")) {
+            Picker(L("Language"), selection: $settings.language) {
+                ForEach(AppLanguage.allCases) { language in
+                    Text(verbatim: language.title).tag(language)
                 }
-                .labelsHidden()
-                .pickerStyle(.menu)
-                // AppKit caches popup item titles; rebuild only the picker when its language changes.
-                .id(settings.language)
             }
+            .labelsHidden()
+            .pickerStyle(.menu)
+            // AppKit caches popup item titles; rebuild only the picker when its language changes.
+            .id(settings.language)
         }
     }
 
+    @ViewBuilder
     private var aboutPage: some View {
-        VStack(alignment: .leading, spacing: SettingsMetrics.groupSpacing) {
-            HStack(spacing: 16) {
-                Image(nsImage: NSApp.applicationIconImage)
-                    .resizable()
-                    .frame(width: 64, height: 64)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(verbatim: "MaskPad")
-                        .font(.system(size: 24, weight: .semibold))
-                    Text(L("Cover your screens. Keep your work running."))
-                        .font(.system(size: 13))
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+        HStack(spacing: 16) {
+            Image(nsImage: NSApp.applicationIconImage)
+                .resizable()
+                .frame(width: 64, height: 64)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(verbatim: "MaskPad")
+                    .font(.system(size: 24, weight: .semibold))
+                Text(L("Cover your screens. Keep your work running."))
+                    .font(.system(size: 13))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(.horizontal, SettingsMetrics.rowInset)
-
-            SettingsSection(L("About")) {
-                SettingsRow(L("Version"), description: L("Build \(Self.appBuild)")) {
-                    Text(verbatim: Self.appVersion)
-                        .font(.system(size: 13).monospacedDigit())
-                        .textSelection(.enabled)
-                }
-                SettingsDivider()
-                SettingsRow(L("License")) {
-                    Link(destination: URL(string: "https://github.com/gicek/MaskPad/blob/main/LICENSE")!) {
-                        Text(verbatim: "MIT")
-                    }
-                }
-            }
-            SettingsSection(L("Project")) {
-                SettingsRow(L("Source code")) {
-                    Link(destination: URL(string: "https://github.com/gicek/MaskPad")!) {
-                        Text(verbatim: "GitHub")
-                    }
-                }
-                SettingsDivider()
-                SettingsRow(L("Feedback")) {
-                    Link(L("Report an issue"), destination: URL(string: "https://github.com/gicek/MaskPad/issues")!)
-                }
-            }
-            Text(verbatim: Bundle.main.object(forInfoDictionaryKey: "NSHumanReadableCopyright") as? String ?? "")
-                .font(.system(size: 11))
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, SettingsMetrics.rowInset)
         }
+
+        updatesSection
+        Section(L("Project")) {
+            SettingsRow(L("Source code")) {
+                Link(destination: URL(string: "https://github.com/gicek/MaskPad")!) {
+                    Text(verbatim: "GitHub")
+                }
+            }
+            SettingsRow(L("Feedback")) {
+                Link(L("Report an issue"), destination: URL(string: "https://github.com/gicek/MaskPad/issues")!)
+            }
+        }
+        Text(verbatim: Bundle.main.object(forInfoDictionaryKey: "NSHumanReadableCopyright") as? String ?? "")
+            .font(.system(size: 11))
+            .foregroundStyle(.secondary)
     }
 
     private var updatesSection: some View {
-        SettingsSection(L("Updates")) {
+        Section(L("Updates")) {
             SettingsRow(L("Check for updates automatically")) {
                 Toggle(L("Check for updates automatically"), isOn: $updater.automaticallyChecksForUpdates)
                     .disabled(AppIdentity.isDebug)
@@ -531,11 +484,29 @@ struct SettingsView: View {
                     .toggleStyle(.switch)
                     .controlSize(.small)
             }
-            SettingsDivider()
-            SettingsRow(L("Version \(Self.appVersion)")) {
+            SettingsRow(L("Version \(Self.appVersion)"), description: L("Build \(Self.appBuild)")) {
                 Button(L("Check Now")) { updater.checkForUpdates() }
                     .controlSize(.small)
                     .disabled(updater.canCheckForUpdates == false && updater.hasPendingUpdate == false)
+            }
+        }
+    }
+
+    private func commandURLRow(_ command: MaskCommand, title: String) -> some View {
+        let url = command.url().absoluteString
+        return SettingsRow(title) {
+            HStack(spacing: 8) {
+                Text(verbatim: url)
+                    .font(.system(.body, design: .monospaced))
+                    .textSelection(.enabled)
+                Button {
+                    NSPasteboard.general.clearContents()
+                    NSPasteboard.general.setString(url, forType: .string)
+                } label: {
+                    Label(L("Copy URL"), systemImage: "doc.on.doc")
+                        .labelStyle(.iconOnly)
+                }
+                .help(L("Copy URL"))
             }
         }
     }
@@ -588,7 +559,7 @@ struct SettingsView: View {
     }
 
     private var screenSharingSection: some View {
-        SettingsSection(L("macOS Screen Sharing")) {
+        Section(L("macOS Screen Sharing")) {
             SettingsRow(L("Stay unlocked after sharing ends")) {
                 if relockRestores {
                     Button(L("Change Setting")) { changeRelock(restores: false) }
