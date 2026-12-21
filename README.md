@@ -123,6 +123,7 @@ The keypad shows the number of failed attempts since the mask turned on. Five wr
 - **Touch ID.** Rest your finger on the sensor without pressing the power key. macOS checks enrolled fingerprints only while the keypad is visible. After five failed scans, use the passcode or enter your Mac password in Settings to re-enable Touch ID.
 - **Passcode storage.** MaskPad stores a salted SHA-256 hash in the Keychain.
 - **Restart and lock.** Restarting or locking the Mac removes the mask. Anyone at the keyboard can use **Unlock with Mac Password** to lock the Mac and interrupt running tasks. Closing the lid removes the mask only when macOS requires a password on wake.
+- **System dialogs.** macOS shows some system windows above every app window, including the mask. These include authorization prompts and crash reports. Anyone at the Mac can read them while masked. Lock the Mac if they shouldn't see these prompts.
 - **Compatibility.** MaskPad relies on private macOS frameworks including SkyLight, DisplayServices, login.framework and MediaRemote. Future macOS releases may change them.
 
 </details>
